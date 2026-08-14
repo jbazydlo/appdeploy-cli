@@ -1,7 +1,18 @@
 package main
 
-import "fmt"
+import (
+	"os"
+
+	"github.com/spf13/cobra"
+)
 
 func main() {
-	fmt.Println("hello")
+	rootCmd := &cobra.Command{
+		Use:   "appdeploy",
+		Short: "Deploy application to Kubernetes",
+	}
+
+	if err := rootCmd.Execute(); err != nil {
+		os.Exit(1)
+	}
 }
